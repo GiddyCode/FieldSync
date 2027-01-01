@@ -1,0 +1,22 @@
+name: iOS recovery
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: macos-15
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :shared:linkDebugFrameworkIosSimulatorArm64 :server:installDist
+      - run: bash scripts/ios-device.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios
+          path: captures/
