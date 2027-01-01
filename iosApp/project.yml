@@ -1,0 +1,38 @@
+name: FieldSync
+options:
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  SWIFT_VERSION: "5.0"
+  GENERATE_INFOPLIST_FILE: YES
+  CODE_SIGNING_ALLOWED: NO
+targets:
+  FieldSync:
+    type: application
+    platform: iOS
+    sources: [FieldSync.swift, Photos]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: dev.giddy.field
+      INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Sort your assigned jobs by approximate distance.
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      OTHER_LDFLAGS: $(inherited) -lsqlite3
+    dependencies:
+      - framework: ../shared/build/bin/iosSimulatorArm64/debugFramework/Shared.framework
+        embed: false
+  FieldSyncTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests.swift]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: dev.giddy.field.tests
+      TEST_TARGET_NAME: FieldSync
+    dependencies:
+      - target: FieldSync
+schemes:
+  FieldSync:
+    build:
+      targets:
+        FieldSync: all
+        FieldSyncTests: [test]
+    test:
+      targets: [FieldSyncTests]
