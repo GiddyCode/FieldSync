@@ -13,6 +13,8 @@ import kotlinx.serialization.*
 import kotlinx.serialization.json.Json
 import java.sql.*
 
+private val wire=Json { encodeDefaults=true }
+
 fun connect()=DriverManager.getConnection(System.getenv("DB_URL")?:"jdbc:postgresql://localhost:55432/postgres","postgres",System.getenv("DB_PASSWORD")?:error("Set DB_PASSWORD"))
 fun seed()=connect().use { db ->
  db.createStatement().use {
@@ -69,12 +71,12 @@ fun main(){
  seed()
  embeddedServer(Netty,port=8080,host="127.0.0.1"){
  routing {
- get("/jobs"){call.respondText(Json.encodeToString(withContext(Dispatchers.IO){assigned(1)}),ContentType.Application.Json)}
+ get("/jobs"){call.respondText(wire.encodeToString(withContext(Dispatchers.IO){assigned(1)}),ContentType.Application.Json)}
  post("/jobs"){
  try{
  val edit=Json.decodeFromString<Edit>(call.receiveText())
  val result=withContext(Dispatchers.IO){applyEdit(1,edit)}
- call.respondText(Json.encodeToString(result),ContentType.Application.Json)
+ call.respondText(wire.encodeToString(result),ContentType.Application.Json)
  }catch(e:IllegalArgumentException){call.respond(HttpStatusCode.BadRequest)}
  }
  }
