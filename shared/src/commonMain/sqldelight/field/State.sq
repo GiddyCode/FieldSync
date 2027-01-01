@@ -1,0 +1,5 @@
+CREATE TABLE snapshot (id INTEGER PRIMARY KEY, payload TEXT NOT NULL);
+readState:
+SELECT payload FROM snapshot WHERE id=1;
+saveState:
+INSERT OR REPLACE INTO snapshot VALUES (1, ?);
