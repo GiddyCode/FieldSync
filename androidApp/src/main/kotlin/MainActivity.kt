@@ -26,7 +26,7 @@ private val violet=Color(0xff7126e8)
 private val amber=Color(0xff934700)
 private val shape=RoundedCornerShape(16.dp)
 private val categories=listOf("All categories","Cleaning","Repairs","Electrical","Plumbing")
-private val photos=listOf(R.drawable.job1,android.R.drawable.ic_menu_manage,android.R.drawable.ic_menu_view,R.drawable.job4,R.drawable.job5)
+private val photos=listOf(R.drawable.job1,R.drawable.job2,R.drawable.job3,R.drawable.job4,R.drawable.job5)
 
 class MainActivity:ComponentActivity(){
  private val engine by lazy{androidField(applicationContext)}
@@ -62,7 +62,7 @@ class MainActivity:ComponentActivity(){
 }
 @Composable private fun Heading(label:String)=Text(label,fontSize=23.sp,fontWeight=FontWeight.Bold)
 @Composable private fun Photo(row:JobRow,height:Int){
- Image(painterResource(photos.getOrElse(row.job.id-1){android.R.drawable.ic_menu_view}),null,
+ Image(painterResource(photos.getOrElse(row.job.id-1){R.drawable.job3}),null,
  Modifier.fillMaxWidth().height(height.dp).clip(shape),contentScale=ContentScale.Crop)
 }
 @Composable private fun JobLine(item:JobRow,open:()->Unit){

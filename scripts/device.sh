@@ -31,3 +31,20 @@ capture list
 tap list 'AC repair'
 capture detail
 grep -q 'Work status' captures/detail.xml
+kill "$pid"
+wait "$pid" || true
+tap detail 'In progress'
+capture saved
+grep -q 'Saved on this phone' captures/saved.xml
+adb shell am force-stop dev.giddy.field
+adb shell am start -W -n dev.giddy.field/.MainActivity
+sleep 3
+capture restored
+grep -q 'Sync pending' captures/restored.xml
+server/build/install/server/bin/server >>captures/server.log 2>&1 &
+pid=$!
+curl --retry 12 --retry-connrefused --retry-delay 1 -fsS localhost:8080/jobs
+sleep 16
+capture recovered
+! grep -q 'Sync pending' captures/recovered.xml || exit 1
+curl -fsS localhost:8080/jobs | python3 -c 'import json,sys; j=json.load(sys.stdin); assert len(j)==5 and j[0]["version"]==1 and j[0]["status"]=="In progress"'
