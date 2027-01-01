@@ -1,5 +1,5 @@
-CREATE TABLE snapshot (id INTEGER PRIMARY KEY, payload TEXT NOT NULL);
+CREATE TABLE local_state (id INTEGER PRIMARY KEY, payload TEXT NOT NULL);
 readState:
-SELECT payload FROM snapshot WHERE id=1;
+SELECT payload FROM local_state WHERE id=1;
 saveState:
-INSERT OR REPLACE INTO snapshot VALUES (1, ?);
+INSERT OR REPLACE INTO local_state VALUES (1, ?);
